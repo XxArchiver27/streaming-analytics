@@ -3,7 +3,7 @@
 onboarding_experiment:
   experiment_id: onboarding_v2
   start: "2025-03-03"
-  end: "2025-04-13"
+  end: "2025-05-25"
   trial_uplift_abs: 0.03      # +3 п.п. к доле установивших, начавших trial
 price_increase:
   date: "2025-09-01"

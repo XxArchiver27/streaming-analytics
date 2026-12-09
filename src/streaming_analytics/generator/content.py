@@ -20,7 +20,7 @@ def _weeks(start: str, end: str) -> pd.DatetimeIndex:
 
 def popularity_from_top10(top10: pd.DataFrame, dim_title: pd.DataFrame) -> pd.DataFrame:
     df = top10.copy()
-    df["title_key"] = df["show_title"]
+    df["title_key"] = df["content_type"] + ":" + df["show_title"]
     pop = (df.groupby(["week", "title_key"], as_index=False)
              .agg(weight=("weekly_hours_viewed", "sum"),
                   is_english=("is_english", "first"),

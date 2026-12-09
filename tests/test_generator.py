@@ -17,8 +17,9 @@ def content_dir(tmp_path_factory):
     d = tmp_path_factory.mktemp("content")
     g = read_top10_global(FIX / "all_weeks_global_sample.tsv")
     g.to_parquet(d / "top10_global.parquet")
-    dim = g.drop_duplicates("show_title")[["show_title", "content_type", "runtime"]]
-    dim = dim.rename(columns={"show_title": "title_key", "runtime": "runtime_hours"})
+    g["title_key"] = g["content_type"] + ":" + g["show_title"]
+    dim = g.drop_duplicates("title_key")[["title_key", "runtime"]]
+    dim = dim.rename(columns={"runtime": "runtime_hours"})
     dim.to_parquet(d / "dim_title.parquet")
     return d
 

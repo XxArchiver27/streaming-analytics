@@ -48,7 +48,7 @@ def build_content(raw_dir: Path, out_dir: Path) -> dict:
     dim = dim.merge(
         imdb[["tconst", "title_type", "start_year", "genres", "average_rating", "num_votes"]],
         on="tconst", how="left")
-    dim.insert(0, "title_key", dim["show_title"])
+    dim.insert(0, "title_key", dim["content_type"] + ":" + dim["show_title"])
     dim["genres"] = dim["genres"].apply(lambda x: list(x) if isinstance(x, (list, tuple)) else [])
     dim.to_parquet(out_dir / "dim_title.parquet", index=False)
     g.to_parquet(out_dir / "top10_global.parquet", index=False)
