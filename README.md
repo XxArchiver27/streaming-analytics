@@ -1,6 +1,6 @@
 # Аналитика онлайн-кинотеатра: продукт, эксперименты и контент
 
-[![CI](https://github.com/OWNER/streaming-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/streaming-analytics/actions/workflows/ci.yml)
+[![CI](https://github.com/AnastasiaJordanidi27/streaming-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/AnastasiaJordanidi27/streaming-analytics/actions/workflows/ci.yml)
 
 Сквозной проект продуктового аналитика на двух слоях данных:
 
