@@ -1,0 +1,36 @@
+# Параметры смоделированного онлайн-кинотеатра «Кадр».
+# Ориентиры взяты из открытых источников по российскому рынку онлайн-кинотеатров
+# (цены подписок 2024–2026, типичные доли конверсии trial→paid и оттока). См. docs/data_sources.md.
+plans:            # тариф: [доля, цена ₽/мес]
+  basic:    [0.50, 299]
+  standard: [0.35, 449]
+  premium:  [0.15, 649]
+trial_days: 7
+platforms: {android: 0.45, ios: 0.30, smart_tv: 0.15, web: 0.10}
+channels:         # канал: [доля установок, CAC ₽ за установку]
+  organic:     [0.30, 0]
+  search_ads:  [0.20, 450]
+  social:      [0.20, 380]
+  tv_promo:    [0.10, 600]
+  cpa_network: [0.20, 220]
+regions:
+  Центр: 0.30
+  Северо-Запад: 0.13
+  Приволжье: 0.17
+  Юг: 0.12
+  Урал: 0.10
+  Сибирь: 0.11
+  Дальний Восток: 0.04
+  Северный Кавказ: 0.03
+funnel:
+  onboarding_view: 0.96
+  onboarding_complete: 0.82   # от просмотревших онбординг
+  registration: 0.62          # от завершивших онбординг
+  trial_start: 0.48           # от зарегистрированных
+  trial_to_paid: 0.52
+monthly_churn: 0.085
+reactivation_prob: 0.18
+refund_rate: 0.01
+sessions_per_month: 6
+hit_install_boost: 1.5
+growth_per_year: 0.35

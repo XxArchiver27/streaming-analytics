@@ -1,0 +1,28 @@
+# Заложенные эффекты — «ответы», которые анализ должен найти сам.
+# Ноутбуки этот файл НЕ читают; с ним сверяется только tests/test_findings.py.
+onboarding_experiment:
+  experiment_id: onboarding_v2
+  start: "2025-03-03"
+  end: "2025-04-13"
+  trial_uplift_abs: 0.03      # +3 п.п. к доле установивших, начавших trial
+price_increase:
+  date: "2025-09-01"
+  regions: [Центр, Северо-Запад, Урал]
+  price_multiplier: 1.20
+  churn_multiplier: 1.35
+bad_channel:
+  channel: cpa_network
+  churn_multiplier: 1.60      # удержание заметно ниже, чем у остальных каналов
+non_english_viewers:
+  churn_multiplier: 0.85
+data_incidents:
+  duplicate_events_date: "2025-06-10"
+  duplicate_share: 0.02
+  missing_platform_date: "2025-11-02"
+  missing_platform: android
+release_bug:
+  platform: android
+  app_version: "5.4.0"
+  start: "2026-02-16"
+  end: "2026-02-22"
+  play_drop: 0.40

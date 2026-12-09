@@ -1,0 +1,1 @@
+"""Streaming analytics portfolio project."""

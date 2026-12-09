@@ -1,0 +1,17 @@
+seed: 42
+mode: demo
+start_date: "2024-01-01"
+end_date: "2026-11-30"
+n_users:
+  demo: 20000
+  full: 150000
+timezone: Europe/Moscow
+paths:
+  raw: data/raw
+  content: data/content
+  kadr: data/kadr
+clickhouse:
+  host: localhost
+  port: 8123
+  user: default
+  password: ""

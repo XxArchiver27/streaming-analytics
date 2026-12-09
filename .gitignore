@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.superpowers/
+data/raw/**
+!data/raw/.gitkeep
+data/content/
+data/kadr/
+data/clickhouse/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+.ipynb_checkpoints/
+.env
+.DS_Store

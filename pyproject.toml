@@ -1,0 +1,46 @@
+[project]
+name = "streaming-analytics"
+version = "0.1.0"
+description = "Content & subscriber analytics for a streaming service: Netflix Top 10 + IMDb + simulated 'Kadr' cinema"
+requires-python = ">=3.11"
+dependencies = [
+  "pandas>=2.2",
+  "numpy>=1.26",
+  "scipy>=1.13",
+  "statsmodels>=0.14",
+  "scikit-learn>=1.5",
+  "pyarrow>=16",
+  "pyyaml>=6",
+  "clickhouse-connect>=0.8",
+  "matplotlib>=3.9",
+  "seaborn>=0.13",
+  "requests>=2.32",
+  "openpyxl>=3.1",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "ruff>=0.6",
+  "sqlfluff>=3.2",
+  "jupyter>=1.1",
+  "nbconvert>=7.16",
+  "ipykernel>=6.29",
+  "dbt-core>=1.9",
+  "dbt-clickhouse>=1.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/streaming_analytics"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["clickhouse: needs a running ClickHouse server"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
