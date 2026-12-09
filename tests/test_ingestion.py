@@ -83,3 +83,23 @@ def test_match_titles_prefers_year_then_votes():
     assert by_title.loc["Squid Game: The Challenge", "match_method"] == "none"
     rate = m.drop_duplicates("show_title")["tconst"].notna().mean()
     assert rate == pytest.approx(4 / 5)
+
+
+def test_match_titles_second_pass_prefix_and_country_suffix():
+    nf = pd.DataFrame({
+        "show_title": ["Glass Onion: A Knives Out Mystery", "Rosario Tijeras (Mexico)"],
+        "content_type": ["movie", "tv"],
+        "week": pd.to_datetime(["2022-12-25", "2023-01-01"]),
+    })
+    imdb = pd.DataFrame({
+        "tconst": ["tt11564570", "tt7080372"],
+        "title_type": ["movie", "tvSeries"],
+        "primary_title": ["Glass Onion", "Rosario Tijeras"],
+        "original_title": ["Glass Onion", "Rosario Tijeras"],
+        "start_year": pd.array([2022, 2016], dtype="Int64"),
+        "num_votes": [500000, 3000],
+    })
+    m = match_titles(nf, imdb).set_index("show_title")
+    assert m.loc["Glass Onion: A Knives Out Mystery", "tconst"] == "tt11564570"
+    assert m.loc["Glass Onion: A Knives Out Mystery", "match_method"] == "prefix"
+    assert m.loc["Rosario Tijeras (Mexico)", "tconst"] == "tt7080372"

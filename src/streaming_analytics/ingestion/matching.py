@@ -15,9 +15,13 @@ _SUFFIX = re.compile(
 )
 
 
+_PAREN = re.compile(r"\s*\([^)]*\)\s*$")
+
+
 def normalize_title(s: str) -> str:
     """Lowercase, drop season/part suffixes and accents, collapse whitespace."""
     s = _SUFFIX.sub("", str(s))
+    s = _PAREN.sub("", s)
     s = unicodedata.normalize("NFKD", s)
     s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
     s = unicodedata.normalize("NFC", s).lower()
@@ -56,8 +60,29 @@ def match_titles(netflix_df: pd.DataFrame, imdb_df: pd.DataFrame) -> pd.DataFram
                        & (cand["start_year"].astype("float") <= first_year))
     cand = cand.sort_values(["show_title", "year_ok", "num_votes"], ascending=[True, False, False])
     best = cand.drop_duplicates(["show_title", "content_type"])
+    best = best.copy()
     best["match_method"] = "none"
     best.loc[best["tconst"].notna() & best["year_ok"], "match_method"] = "exact_year"
     best.loc[best["tconst"].notna() & ~best["year_ok"], "match_method"] = "exact"
     best = best[["show_title", "content_type", "tconst", "match_method"]]
+
+    # Second pass for the unmatched: the part before ':' («Glass Onion: A Knives Out Mystery»).
+    # Riskier, so the IMDb start year must be the Netflix debut year or the year before.
+    todo = best[best["match_method"] == "none"][["show_title", "content_type"]]
+    todo = todo.merge(titles[["show_title", "content_type", "first_week"]],
+                      on=["show_title", "content_type"])
+    todo = todo[todo["show_title"].str.contains(":")]
+    if len(todo):
+        todo["norm"] = todo["show_title"].str.split(":").str[0].map(normalize_title)
+        c2 = todo.merge(imdb[["norm", "kind", "tconst", "start_year", "num_votes"]],
+                        left_on=["norm", "content_type"], right_on=["norm", "kind"])
+        fy = c2["first_week"].dt.year
+        sy = c2["start_year"].astype("float")
+        c2 = c2[(sy >= fy - 1) & (sy <= fy)].sort_values("num_votes", ascending=False)
+        c2 = c2.drop_duplicates(["show_title", "content_type"]).set_index(
+            ["show_title", "content_type"])
+        key = best.set_index(["show_title", "content_type"]).index
+        hit = key.isin(c2.index)
+        best.loc[hit, "tconst"] = c2.loc[key[hit], "tconst"].to_numpy()
+        best.loc[hit, "match_method"] = "prefix"
     return netflix_df.merge(best, on=["show_title", "content_type"], how="left")
