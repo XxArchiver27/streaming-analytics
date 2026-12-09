@@ -1,9 +1,9 @@
 UV ?= uv
 RUN = $(UV) run
-MODE ?= demo
+MODE ?= full
 CH_BIN ?= $(HOME)/.local/clickhouse/clickhouse
 
-.PHONY: setup test lint ingest generate clickhouse load dbt notebooks demo up down
+.PHONY: setup test lint ingest generate clickhouse load dbt notebooks all demo up down
 
 setup:            ## установить зависимости
 	$(UV) sync
@@ -25,7 +25,7 @@ clickhouse:       ## локальный ClickHouse без Docker (для раз�
 	bash scripts/clickhouse_local.sh
 
 load:             ## загрузить parquet в ClickHouse (raw)
-	$(RUN) python -m streaming_analytics.loader
+	$(RUN) python -m streaming_analytics.loader --mode $(MODE)
 
 dbt:              ## построить витрины и прогнать тесты dbt
 	cd dbt && DBT_PROFILES_DIR=. $(RUN) dbt build
@@ -36,7 +36,10 @@ notebooks:        ## собрать ноутбуки из notebooks/src и вы�
 	$(RUN) jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
 	$(RUN) pytest -q tests/test_findings.py
 
-demo: ingest generate load dbt notebooks   ## весь конвейер в демо-режиме
+all: ingest generate load dbt notebooks   ## весь конвейер (MODE=full)
+
+demo:             ## быстрый прогон на 20 тыс. пользователей без ноутбуков
+	$(MAKE) ingest generate load dbt MODE=demo
 
 up:               ## ClickHouse + Airflow + Superset в Docker
 	docker compose up -d
