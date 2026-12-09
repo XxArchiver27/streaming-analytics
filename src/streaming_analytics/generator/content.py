@@ -29,8 +29,8 @@ def popularity_from_top10(top10: pd.DataFrame, dim_title: pd.DataFrame) -> pd.Da
     pop = pop.merge(first, on="title_key")
     rt = dim_title.set_index("title_key")["runtime_hours"] if "runtime_hours" in dim_title else None
     pop["runtime_hours"] = pop["title_key"].map(rt) if rt is not None else np.nan
-    pop["runtime_hours"] = pop["runtime_hours"].fillna(
-        np.where(pop["content_type"] == "tv", 8.0, 1.9))
+    default = pd.Series(np.where(pop["content_type"] == "tv", 8.0, 1.9), index=pop.index)
+    pop["runtime_hours"] = pd.to_numeric(pop["runtime_hours"], errors="coerce").fillna(default)
     pop["source"] = "netflix_top10"
     return pop
 
