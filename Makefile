@@ -11,9 +11,9 @@ setup:            ## установить зависимости
 test:             ## юнит-тесты (без ClickHouse)
 	$(RUN) pytest -q -m "not clickhouse"
 
-lint:             ## линтеры Python и SQL
-	$(RUN) ruff check src tests airflow
-	$(RUN) sqlfluff lint dbt/models sql
+lint:             ## ruff + sqlfluff
+	$(RUN) ruff check src tests scripts airflow
+	$(RUN) sqlfluff lint dbt/models dbt/tests sql
 
 ingest:           ## IMDb (+ Netflix Top 10, если файлы лежат в data/raw/netflix)
 	$(RUN) python -m streaming_analytics.ingestion.run

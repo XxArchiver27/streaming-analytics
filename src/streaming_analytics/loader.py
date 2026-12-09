@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 from pathlib import Path
 
@@ -23,9 +24,13 @@ CONTENT_TABLES = {
 
 
 def get_client(settings: dict | None = None):
+    """ClickHouse client; CLICKHOUSE_* environment variables override settings (Docker, CI)."""
     s = (settings or load_settings())["clickhouse"]
-    return clickhouse_connect.get_client(host=s["host"], port=s["port"], username=s["user"],
-                                         password=s["password"])
+    return clickhouse_connect.get_client(
+        host=os.environ.get("CLICKHOUSE_HOST", s["host"]),
+        port=int(os.environ.get("CLICKHOUSE_PORT", s["port"])),
+        username=os.environ.get("CLICKHOUSE_USER", s["user"]),
+        password=os.environ.get("CLICKHOUSE_PASSWORD", s["password"]))
 
 
 def apply_ddl(client, ddl_path: Path | None = None) -> None:

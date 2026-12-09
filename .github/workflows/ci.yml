@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.11"}
+      - run: uv sync --all-groups
+      - name: Ruff
+        run: uv run ruff check src tests scripts airflow
+      - name: SQLFluff
+        run: uv run sqlfluff lint dbt/models dbt/tests sql
+      - name: Unit tests
+        run: uv run pytest -q -m "not clickhouse"
+
+  pipeline:
+    # Сквозной прогон на демо-данных: генератор → ClickHouse → dbt build (модели + тесты).
+    runs-on: ubuntu-latest
+    needs: lint-and-unit
+    services:
+      clickhouse:
+        image: clickhouse/clickhouse-server:24.8
+        ports: ["8123:8123"]
+        env:
+          CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+        options: >-
+          --health-cmd "wget -qO- http://localhost:8123/ping"
+          --health-interval 5s --health-retries 20
+    env:
+      CLICKHOUSE_HOST: localhost
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.11"}
+      - run: uv sync --all-groups
+      - name: Content layer from fixtures
+        run: uv run python scripts/ci_content_from_fixtures.py
+      - name: Generate demo data
+        run: uv run python -m streaming_analytics.generator.run --mode demo
+      - name: Load raw layer
+        run: uv run python -m streaming_analytics.loader --mode demo
+      - name: dbt build
+        working-directory: dbt
+        run: DBT_PROFILES_DIR=. uv run dbt build
+      - name: ClickHouse integration tests
+        run: uv run pytest -q -m clickhouse

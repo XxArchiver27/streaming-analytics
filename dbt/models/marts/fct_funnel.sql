@@ -1,13 +1,17 @@
 {{ config(order_by='(cohort_month, user_id)') }}
 -- Воронка на уровне пользователя: установка → онбординг → регистрация → триал → оплата.
 with ev as (
-    select user_id, groupUniqArray(event_name) as names
+    select
+        user_id,
+        groupUniqArray(event_name) as names
     from {{ ref('stg_app_events') }}
     group by user_id
 ),
+
 paid as (
     select distinct user_id from {{ ref('stg_subscriptions') }} where not is_trial
 )
+
 select
     u.user_id as user_id,
     u.install_date as install_date,

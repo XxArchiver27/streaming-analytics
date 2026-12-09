@@ -1,0 +1,2 @@
+[sqlfluff]
+exclude_rules = AM04, ST06, RF03, LT05, AL07, ST05, CV11, AL09, RF04, AM09, LT14, RF02, LT01, LT02

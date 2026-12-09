@@ -14,11 +14,16 @@ with users as (
     inner join {{ ref('fct_funnel') }} as f on r.user_id = f.user_id
     group by month, channel
 ),
+
 spend as (
-    select toStartOfMonth(date) as month, channel, sum(spend_rub) as spend_rub
+    select
+        toStartOfMonth(date) as month,
+        channel,
+        sum(spend_rub) as spend_rub
     from {{ ref('stg_marketing_spend') }}
     group by month, channel
 )
+
 select
     u.month as month,
     u.channel as channel,

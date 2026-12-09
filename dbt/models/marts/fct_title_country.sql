@@ -11,11 +11,16 @@ with c as (
     from {{ ref('stg_top10_countries') }}
     group by title_key, country_iso2
 ),
+
 g as (
-    select title_key, min(week) as global_debut, any(is_english) as is_english
+    select
+        title_key,
+        min(week) as global_debut,
+        any(is_english) as is_english
     from {{ ref('int_title_week') }}
     group by title_key
 )
+
 select
     c.title_key as title_key,
     c.country_iso2 as country_iso2,

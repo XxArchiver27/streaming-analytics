@@ -10,6 +10,7 @@ with v as (
     inner join {{ ref('stg_dim_title') }} as d on v.title_key = d.title_key
     group by v.user_id
 ),
+
 s as (
     select
         user_id,
@@ -21,6 +22,7 @@ s as (
     where not is_trial
     group by user_id
 )
+
 select
     s.user_id as user_id,
     s.first_paid_ts as first_paid_ts,

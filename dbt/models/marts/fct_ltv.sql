@@ -10,11 +10,16 @@ with rev as (
     inner join {{ ref('stg_users') }} as u on p.user_id = u.user_id
     group by cohort_month, channel, month_number
 ),
+
 sizes as (
-    select toStartOfMonth(install_date) as cohort_month, channel, count() as installs
+    select
+        toStartOfMonth(install_date) as cohort_month,
+        channel,
+        count() as installs
     from {{ ref('stg_users') }}
     group by cohort_month, channel
 )
+
 select
     r.cohort_month as cohort_month,
     r.channel as channel,
