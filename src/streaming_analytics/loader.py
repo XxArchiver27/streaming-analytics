@@ -28,7 +28,8 @@ def get_client(settings: dict | None = None):
                                          password=s["password"])
 
 
-def apply_ddl(client, ddl_path: Path = project_path("sql/ddl/raw.sql")) -> None:
+def apply_ddl(client, ddl_path: Path | None = None) -> None:
+    ddl_path = ddl_path or project_path("sql/ddl/raw.sql")
     sql = re.sub(r"--[^\n]*", "", ddl_path.read_text())
     for stmt in (s.strip() for s in sql.split(";")):
         if stmt:

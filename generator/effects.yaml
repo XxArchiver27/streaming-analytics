@@ -12,7 +12,8 @@ price_increase:
   churn_multiplier: 1.35
 bad_channel:
   channel: cpa_network
-  churn_multiplier: 1.60      # удержание заметно ниже, чем у остальных каналов
+  churn_multiplier: 1.80      # удержание заметно ниже, чем у остальных каналов
+  paid_multiplier: 0.80       # триалы реже конвертируются в оплату
 non_english_viewers:
   churn_multiplier: 0.85
 data_incidents:

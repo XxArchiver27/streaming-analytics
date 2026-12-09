@@ -9,10 +9,10 @@ trial_days: 7
 platforms: {android: 0.45, ios: 0.30, smart_tv: 0.15, web: 0.10}
 channels:         # канал: [доля установок, CAC ₽ за установку]
   organic:     [0.30, 0]
-  search_ads:  [0.20, 450]
-  social:      [0.20, 380]
-  tv_promo:    [0.10, 600]
-  cpa_network: [0.20, 220]
+  search_ads:  [0.20, 160]
+  social:      [0.20, 150]
+  tv_promo:    [0.10, 190]
+  cpa_network: [0.20, 140]
 regions:
   Центр: 0.30
   Северо-Запад: 0.13

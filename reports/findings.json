@@ -1,0 +1,178 @@
+{
+  "content": {
+    "coef_is_english": 0.534181,
+    "coef_library": -0.779618,
+    "coef_log_votes": 0.204836,
+    "coef_rating": -0.160521,
+    "country_clusters": 2,
+    "kadr_churn_non_en_heavy": 0.686634,
+    "kadr_churn_others": 0.753963,
+    "kadr_non_en_or_per_25pp": 0.795,
+    "kadr_non_en_p": 0.0,
+    "mean_weeks": {
+      "англоязычные, сериалы": 3.82035,
+      "англоязычные, фильмы": 2.523256,
+      "неанглоязычные, сериалы": 3.856725,
+      "неанглоязычные, фильмы": 2.406009
+    },
+    "regression_r2": 0.422504,
+    "silhouette": 0.579727,
+    "spread_countries": {
+      "False": 16.0,
+      "True": 41.0
+    },
+    "spread_lag_weeks": {
+      "False": 0.0,
+      "True": 0.0
+    },
+    "titles": 3596,
+    "weeks_summary": {
+      "англоязычные, сериалы": 2.0,
+      "англоязычные, фильмы": 2.0,
+      "неанглоязычные, сериалы": 3.0,
+      "неанглоязычные, фильмы": 2.0
+    }
+  },
+  "data_quality": {
+    "duplicate_dates": [
+      "2025-06-10",
+      "2025-06-11"
+    ],
+    "duplicate_rows": 96,
+    "logging_gaps": [
+      {
+        "date": "2025-11-02",
+        "platform": "android"
+      }
+    ],
+    "play_drop_depth": 0.391146,
+    "play_drop_end": "2026-02-22",
+    "play_drop_platform": "android",
+    "play_drop_start": "2026-02-16"
+  },
+  "experiment": {
+    "baseline_trial": 0.246683,
+    "cuped_variance_reduction": 0.023287,
+    "guardrail_play_rate_p": 0.034635,
+    "mde": 0.023513,
+    "n_control": 5439,
+    "n_treatment": 5523,
+    "paid_effect": 0.02067,
+    "paid_p_holm": 0.007157,
+    "revenue_30d_effect": 7.95678,
+    "sample_size_per_group": 3368,
+    "srm": false,
+    "srm_p": 0.422382,
+    "trial_ci": [
+      0.013306,
+      0.046187
+    ],
+    "trial_ci_cuped": [
+      0.014668,
+      0.047169
+    ],
+    "trial_effect": 0.029746,
+    "trial_effect_cuped": 0.030918,
+    "trial_p": 0.000395
+  },
+  "funnel": {
+    "install_to_paid": 0.135531,
+    "install_to_trial": 0.249627,
+    "trial_to_paid": 0.542933,
+    "weakest_step": "trial_start"
+  },
+  "ltv": {
+    "ltv_12m_per_install": {
+      "cpa_network": 306.527355,
+      "organic": 480.11026,
+      "search_ads": 493.006051,
+      "social": 500.606589,
+      "tv_promo": 464.284636
+    }
+  },
+  "overview": {
+    "arppu_last_month": 436.946712,
+    "avg_dau": 2312.4,
+    "last_full_month": "2026-11-01",
+    "mau": 13692,
+    "revenue_last_month": 3329097.0,
+    "stickiness": 0.168887
+  },
+  "price_increase": {
+    "base_churn": 0.092524,
+    "change_month": "2025-09-01",
+    "churn_did": 0.030071,
+    "churn_did_ci": [
+      0.022402,
+      0.03774
+    ],
+    "churn_did_p": 0.0,
+    "churn_relative": 0.325004,
+    "payers_effect": -0.147128,
+    "pretrend_slope_p": 0.114988,
+    "pretrends_ok": true,
+    "price_change": 0.200445,
+    "revenue_effect": 0.013735,
+    "treated_regions": [
+      "Северо-Запад",
+      "Урал",
+      "Центр"
+    ]
+  },
+  "retention": {
+    "churn_odds_ratio_vs_organic": {
+      "cpa_network": 1.803451,
+      "search_ads": 1.021486,
+      "social": 1.012287,
+      "tv_promo": 1.076624
+    },
+    "churn_or_p_value": {
+      "cpa_network": 0.0,
+      "search_ads": 0.390581,
+      "social": 0.625981,
+      "tv_promo": 0.021132
+    },
+    "m6_by_channel": {
+      "cpa_network": 0.429609,
+      "organic": 0.613288,
+      "search_ads": 0.593079,
+      "social": 0.618715,
+      "tv_promo": 0.611753
+    },
+    "monthly_churn_by_channel": {
+      "cpa_network": 0.153919,
+      "organic": 0.091696,
+      "search_ads": 0.093096,
+      "social": 0.092326,
+      "tv_promo": 0.097589
+    },
+    "worst_channel": "cpa_network"
+  },
+  "unit_economics": {
+    "best_channel": "social",
+    "cac_install": {
+      "cpa_network": 140.748978,
+      "organic": 0.0,
+      "search_ads": 161.896235,
+      "social": 151.673212,
+      "tv_promo": 189.508205
+    },
+    "ltv_cac": {
+      "cpa_network": 1.048743,
+      "search_ads": 1.445134,
+      "social": 1.566672,
+      "tv_promo": 1.167147
+    },
+    "margin_assumption": 0.5,
+    "payback_months": {
+      "cpa_network": 11.0,
+      "organic": 0.0,
+      "search_ads": 8.0,
+      "social": 7.0,
+      "tv_promo": 10.0
+    },
+    "realloc_extra_margin_per_cohort": 24650.255748,
+    "realloc_monthly_budget": 47593.852941,
+    "worst_channel": "cpa_network"
+  }
+}

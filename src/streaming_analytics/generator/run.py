@@ -55,7 +55,7 @@ def generate(settings: dict, content_dir: Path, out_dir: Path, mode: str | None 
     counts = {}
     for name in TABLES:
         out[name].to_parquet(out_dir / f"{name}.parquet", index=False)
-        counts[name] = int(len(out[name]))
+        counts[name] = len(out[name])
     (out_dir / "_meta.json").write_text(json.dumps(
         {"mode": mode, "seed": settings["seed"], "popularity_source": pop["source"].iloc[0],
          "rows": counts}, ensure_ascii=False, indent=2))

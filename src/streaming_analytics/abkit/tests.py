@@ -66,7 +66,7 @@ def bootstrap_diff(control, treatment, stat=np.mean, n_boot: int = 10_000, seed:
 def _ratio_var(num: np.ndarray, den: np.ndarray) -> tuple[float, float]:
     n = num.size
     r = num.sum() / den.sum()
-    mn, md = num.mean(), den.mean()
+    md = den.mean()
     cov = np.cov(num, den, ddof=1)
     var = (cov[0, 0] - 2 * r * cov[0, 1] + r**2 * cov[1, 1]) / (n * md**2)
     return float(r), float(var)
@@ -79,6 +79,8 @@ def delta_method_ratio(num_c, den_c, num_t, den_t, alpha: float = 0.05) -> TestR
     rc, vc = _ratio_var(nc, dc)
     rt, vt = _ratio_var(nt, dt)
     se = np.sqrt(vc + vt)
+    if not se > 0:
+        raise ValueError("zero variance of the ratio metric in both groups")
     d = rt - rc
     q = stats.norm.ppf(1 - alpha / 2)
     return TestResult(d, d - q * se, d + q * se, float(2 * stats.norm.sf(abs(d / se))))

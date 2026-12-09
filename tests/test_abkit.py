@@ -99,3 +99,25 @@ def test_did_recovers_effect():
     r = did(df, "y", "treated", "post", cluster_col="unit")
     assert r.effect == pytest.approx(2.0, abs=0.2)
     assert r.p_value < 0.001
+
+
+def test_delta_method_constant_ratio_raises():
+    ones = np.ones(100)
+    with pytest.raises(ValueError):
+        delta_method_ratio(ones, ones, ones, ones)
+
+
+def test_did_two_way_fixed_effects():
+    rng = np.random.default_rng(5)
+    rows = []
+    for unit in range(30):
+        treated = unit < 15
+        for t in range(16):
+            post = t >= 8
+            y = unit * 0.2 + np.sin(t) + (1.5 if treated and post else 0) + rng.normal(0, 0.3)
+            rows.append((unit, t, treated, post, y))
+    df = pd.DataFrame(rows, columns=["unit", "t", "treated", "post", "y"])
+    r = did(df, "y", "treated", "post", cluster_col="unit",
+            controls=["C(unit)", "C(t)"], absorb_main=True)
+    assert r.effect == pytest.approx(1.5, abs=0.15)
+    assert r.ci_high - r.ci_low < 0.5

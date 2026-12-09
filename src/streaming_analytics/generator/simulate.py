@@ -99,7 +99,7 @@ def simulate_funnel(w: World, users: pd.DataFrame, assignments: pd.DataFrame) ->
     rng, f = w.rng, w.params["funnel"]
     n = len(users)
     act = users["_activity"].to_numpy()
-    lift = np.clip(act, 0.3, 3.0) ** 0.25
+    lift = np.clip(act, 0.3, 3.0) ** 0.5
     lift /= lift.mean()
     viewed = rng.random(n) < f["onboarding_view"]
     completed = viewed & (rng.random(n) < f["onboarding_complete"])
@@ -161,7 +161,7 @@ def simulate_subscriptions(w: World, users: pd.DataFrame, funnel: pd.DataFrame
         sub_id += 1
         p_paid = p["funnel"]["trial_to_paid"] * min(act, 2.5) ** 0.3
         if info["channel"] == bad["channel"]:
-            p_paid *= 0.85
+            p_paid *= bad["paid_multiplier"]
         converts = rng.random() < min(p_paid, 0.95) and t_end < end
         subs.append((sub_id, uid, "trial", 0.0, t_start, min(t_end, end), True,
                      "converted" if converts else ("active" if t_end >= end else "expired"),
@@ -289,6 +289,12 @@ def build_app_events(w: World, users: pd.DataFrame, funnel: pd.DataFrame,
     tv = views[["user_id", "started_ts"]]
     parts.append(pd.DataFrame({"user_id": tv["user_id"],
                                "event_ts": tv["started_ts"] - pd.Timedelta(seconds=40),
+                               "event_name": "title_view", "screen": "title_card"}))
+    # Карточки, открытые без запуска просмотра (пролистал, не понравилось).
+    browse = tv.loc[np.repeat(tv.index, rng.poisson(0.6, len(tv)))]
+    parts.append(pd.DataFrame({"user_id": browse["user_id"].to_numpy(),
+                               "event_ts": browse["started_ts"].to_numpy()
+                               - pd.to_timedelta(rng.integers(60, 1800, len(browse)), unit="s"),
                                "event_name": "title_view", "screen": "title_card"}))
     srch = tv[rng.random(len(tv)) < 0.4]
     parts.append(pd.DataFrame({"user_id": srch["user_id"],

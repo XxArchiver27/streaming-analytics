@@ -85,7 +85,7 @@ def read_engagement_reports(directory: str | Path) -> pd.DataFrame:
     frames = []
     for f in sorted(directory.glob("*.xlsx")) if directory.exists() else []:
         sheets = pd.read_excel(f, sheet_name=None, header=None)
-        for _, raw in sheets.items():
+        for raw in sheets.values():
             header_row = raw.index[raw.iloc[:, :6].astype(str).apply(
                 lambda r: r.str.contains("Hours Viewed").any(), axis=1)]
             if len(header_row) == 0:

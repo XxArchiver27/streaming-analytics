@@ -26,7 +26,7 @@ def build_content(raw_dir: Path, out_dir: Path) -> dict:
     download_imdb(imdb_dir)
     imdb = read_imdb(imdb_dir, min_votes=1000)
     imdb.to_parquet(out_dir / "imdb_titles.parquet", index=False)
-    stats: dict = {"imdb_titles": int(len(imdb))}
+    stats: dict = {"imdb_titles": len(imdb)}
 
     nf_dir = raw_dir / "netflix"
     g_path = nf_dir / "all-weeks-global.tsv"
@@ -39,7 +39,7 @@ def build_content(raw_dir: Path, out_dir: Path) -> dict:
     titles = matched.drop_duplicates(["show_title", "content_type"])
     stats["match_rate"] = round(float(titles["tconst"].notna().mean()), 4)
     stats["weeks"] = int(g["week"].nunique())
-    stats["titles"] = int(len(titles))
+    stats["titles"] = len(titles)
 
     lifecycle = (g.groupby(["show_title", "content_type"], as_index=False)
                    .agg(is_english=("is_english", "first"), runtime_hours=("runtime", "median")))
@@ -65,7 +65,7 @@ def build_content(raw_dir: Path, out_dir: Path) -> dict:
     eng = read_engagement_reports(nf_dir / "engagement")
     if not eng.empty:
         eng.to_parquet(out_dir / "engagement.parquet", index=False)
-        stats["engagement_rows"] = int(len(eng))
+        stats["engagement_rows"] = len(eng)
     return stats
 
 

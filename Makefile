@@ -30,8 +30,11 @@ load:             ## загрузить parquet в ClickHouse (raw)
 dbt:              ## построить витрины и прогнать тесты dbt
 	cd dbt && DBT_PROFILES_DIR=. $(RUN) dbt build
 
-notebooks:        ## выполнить аналитические ноутбуки
+notebooks:        ## собрать ноутбуки из notebooks/src и выполнить их
+	rm -f reports/findings.json
+	$(RUN) python scripts/build_notebooks.py notebooks notebooks/src/*.py
 	$(RUN) jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
+	$(RUN) pytest -q tests/test_findings.py
 
 demo: ingest generate load dbt notebooks   ## весь конвейер в демо-режиме
 
