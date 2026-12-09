@@ -1,0 +1,67 @@
+version: 2
+models:
+  - name: stg_users
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+      - name: platform
+        data_tests:
+          - accepted_values:
+              arguments: {values: [android, ios, smart_tv, web]}
+      - name: channel
+        data_tests:
+          - accepted_values:
+              arguments: {values: [organic, search_ads, social, tv_promo, cpa_network]}
+  - name: stg_app_events
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: user_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_users'), field: user_id}
+      - name: event_name
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [install, onboarding_view, onboarding_complete, registration,
+                         trial_start, search, title_view, play]
+  - name: stg_subscriptions
+    columns:
+      - name: sub_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments: {values: [active, cancelled, expired, converted]}
+  - name: stg_payments
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+      - name: sub_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_subscriptions'), field: sub_id}
+      - name: amount_rub
+        data_tests: [not_null]
+  - name: stg_views
+    columns:
+      - name: view_id
+        data_tests: [unique, not_null]
+      - name: title_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_dim_title'), field: title_key}
+              config: {severity: warn}
+  - name: stg_dim_title
+    columns:
+      - name: title_key
+        data_tests: [unique, not_null]
+  - name: stg_experiment_assignments
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+      - name: variant
+        data_tests:
+          - accepted_values:
+              arguments: {values: [control, treatment]}

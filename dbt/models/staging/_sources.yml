@@ -1,0 +1,19 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: netflix_top10_global
+        description: Netflix Top 10, глобальный рейтинг по неделям (реальные данные).
+      - name: netflix_top10_countries
+        description: Netflix Top 10 по странам (реальные данные).
+      - name: dim_title
+        description: Тайтлы Netflix Top 10, сопоставленные с IMDb.
+      - name: kadr_users
+      - name: kadr_app_events
+        description: Сырые события приложения «Кадр» (с дублями и пропусками — так задумано).
+      - name: kadr_subscriptions
+      - name: kadr_payments
+      - name: kadr_views
+      - name: kadr_marketing_spend
+      - name: kadr_experiment_assignments

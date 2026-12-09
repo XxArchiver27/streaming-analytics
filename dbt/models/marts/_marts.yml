@@ -1,0 +1,37 @@
+version: 2
+models:
+  - name: fct_daily_activity
+    description: DAU, просмотры, поиск по дням и платформам (Europe/Moscow).
+    columns:
+      - name: dau
+        data_tests: [not_null]
+  - name: fct_funnel
+    description: Воронка установка → оплата на уровне пользователя.
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+  - name: fct_subscription_retention
+    description: Retention платящих по когортам первой оплаты, каналам и регионам.
+  - name: fct_ltv
+    description: Накопленная выручка на установку по когортам и каналам.
+  - name: fct_channel_unit_economics
+    description: CAC, конверсии, выручка 90/180 дней, ROAS по каналам и месяцам.
+  - name: fct_experiment_users
+    description: Пользователи A/B-теста онбординга с метриками и ковариатой для CUPED.
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+  - name: fct_title_lifecycle
+    description: Неделя с дебюта и доля от пика для каждого тайтла Netflix Top 10.
+  - name: fct_title_country
+    description: Первое попадание тайтла в Top 10 страны и лаг от глобального дебюта.
+  - name: dim_title
+    description: Справочник тайтлов с данными IMDb.
+    columns:
+      - name: title_key
+        data_tests: [unique, not_null]
+  - name: fct_viewer_content_retention
+    description: Платящие пользователи — доля неанглоязычного контента и отток.
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
